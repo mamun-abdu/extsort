@@ -20,7 +20,7 @@ The folder defaults to the current directory.
 - `-n` / `--dry-run` — print the plan and leave files where they are
 - `-r` / `--recursive` — also take files from nested folders, then drop them into top-level extension folders
 
-Extensions are lowercased. A file with no extension goes to `_no_ext/`. If that name already exists in the destination, the file is skipped.
+Extensions are lowercased. A file with no extension goes to `_no_ext/`. Hidden files and files inside hidden folders (names starting with a dot) are left alone. If that name already exists in the destination, the file is skipped.
 
 ## Example
 

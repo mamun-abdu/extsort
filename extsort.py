@@ -14,10 +14,18 @@ def extension_label(path: Path) -> str:
     return suffix if suffix else "_no_ext"
 
 
+def is_hidden(path: Path, folder: Path) -> bool:
+    """True if the file, or a folder between it and the target, starts with a dot."""
+    return any(part.startswith(".") for part in path.relative_to(folder).parts)
+
+
 def collect_files(folder: Path, recursive: bool) -> list[Path]:
     if recursive:
-        return [p for p in folder.rglob("*") if p.is_file()]
-    return [p for p in folder.iterdir() if p.is_file()]
+        files = [p for p in folder.rglob("*") if p.is_file()]
+    else:
+        files = [p for p in folder.iterdir() if p.is_file()]
+    # Leave dotfiles such as .gitignore or .DS_Store where they are.
+    return [p for p in files if not is_hidden(p, folder)]
 
 
 def plan_moves(folder: Path, files: list[Path]) -> list[tuple[Path, Path]]:
